@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: hive                     # Trino catalog
+    schema: default               # Hive schema in Trino (usually default)
+    tables:
+      - name: posts_hudi
+        description: "Raw posts data ingested from JSON via NiFi and Spark"
+        columns:
+          - name: id
+            description: "Unique ID of the post"
+            tests:
+              - not_null
+              - unique
+          - name: ingest_time
+            description: "Timestamp when data was ingested"

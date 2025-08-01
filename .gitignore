@@ -1,0 +1,9 @@
+dbt_packages/
+logs/
+target/
+profiles.yml
+*.db
+*.pyc
+__pycache__/
+.env
+.DS_Store
